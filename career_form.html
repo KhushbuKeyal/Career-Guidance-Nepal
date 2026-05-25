@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Guidance Nepal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+:root {
+  --primary: #1B4B8A;
+  --accent: #E8632A;
+  --light-bg: #F4F7FB;
+  --card-bg: #FFFFFF;
+  --text: #1A1A2E;
+  --muted: #6B7280;
+  --border: #E2E8F0;
+  --radius: 14px;
+  --shadow: 0 2px 16px rgba(27,75,138,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--light-bg); color: var(--text); min-height: 100vh; padding-bottom: 60px; }
+.header { background: var(--primary); padding: 20px 20px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(27,75,138,0.18); }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.logo { font-family: 'DM Serif Display', serif; font-size: 18px; color: #fff; }
+.logo span { color: #FFC947; }
+.lang-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 5px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.progress-wrap { background: rgba(255,255,255,0.15); border-radius: 10px; height: 6px; overflow: hidden; }
+.progress-bar { height: 100%; background: #FFC947; border-radius: 10px; transition: width 0.4s ease; width: 0%; }
+.progress-label { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 5px; }
+.container { max-width: 640px; margin: 0 auto; padding: 20px 16px; }
+.welcome-card { background: var(--card-bg); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow); margin-bottom: 20px; border-left: 4px solid var(--accent); }
+.welcome-card h2 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--primary); margin-bottom: 12px; line-height: 1.3; }
+.welcome-card p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 8px; }
+.privacy-note { background: #EFF6FF; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--primary); margin-top: 14px; }
+.section-header { display: flex; align-items: center; gap: 10px; margin: 24px 0 14px; }
+.section-dot { width: 32px; height: 32px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+.section-title { font-size: 16px; font-weight: 600; color: var(--primary); }
+.section-sub { font-size: 12px; color: var(--muted); }
+.q-card { background: var(--card-bg); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 14px; }
+.q-card.has-error { border: 1px solid #FCA5A5; }
+.q-num { font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+.q-text { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.5; margin-bottom: 16px; }
+.q-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; margin-top: -10px; font-style: italic; }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option-label { display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; transition: all 0.15s; font-size: 14px; line-height: 1.5; color: var(--text); background: #fff; user-select: none; }
+.option-label:hover { border-color: var(--primary); background: #F0F7FF; }
+.option-label.selected { border-color: var(--primary); background: #EFF6FF; }
+.option-label input { margin-top: 3px; flex-shrink: 0; accent-color: var(--primary); }
+.text-input { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text); background: #fff; resize: none; outline: none; transition: border-color 0.15s; line-height: 1.5; }
+.text-input:focus { border-color: var(--primary); }
+.text-input::placeholder { color: #B0BAC8; }
+.branch-q { display: none; background: #F0F7FF; border-radius: 10px; padding: 14px; margin-top: 12px; border-left: 3px solid var(--primary); }
+.branch-q.visible { display: block; }
+.branch-label { font-size: 13px; font-weight: 500; color: var(--primary); margin-bottom: 10px; }
+.scenario-box { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #92400E; margin-bottom: 14px; line-height: 1.6; }
+.scenario-box strong { display: block; margin-bottom: 4px; color: #78350F; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:400px){ .info-grid { grid-template-columns: 1fr; } }
+.field-group { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.field-input { border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text); outline: none; transition: border-color 0.15s; }
+.field-input:focus { border-color: var(--primary); }
+.optional-tag { font-size: 11px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.error-msg { color: #DC2626; font-size: 12px; margin-top: 6px; display: none; }
+.q-card.has-error .error-msg { display: block; }
+.submit-wrap { margin-top: 28px; text-align: center; }
+.submit-btn { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 16px 48px; font-size: 16px; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(27,75,138,0.3); width: 100%; max-width: 320px; transition: all 0.2s; }
+.submit-btn:hover { background: #163d73; transform: translateY(-1px); }
+.submit-btn:disabled { background: var(--muted); cursor: not-allowed; transform: none; }
+.submit-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.thankyou { display: none; text-align: center; padding: 60px 20px; }
+.thankyou.visible { display: block; }
+.thankyou-icon { font-size: 64px; margin-bottom: 20px; }
+.thankyou h2 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--primary); margin-bottom: 12px; }
+.thankyou p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">Career <span>Guidance</span> Nepal</div>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">नेपाली</button>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-label" id="progressLabel">0 of 30 answered</div>
+</div>
+
+<div class="container">
+<div class="welcome-card" id="welcomeCard">
+  <h2 id="wTitle">Hello! We want to understand you better.</h2>
+  <p id="wP1">This is not a test. There are no right or wrong answers.</p>
+  <p id="wP2">Be honest — the more honest you are, the more useful this will be for you. It takes about 15 minutes.</p>
+  <div class="privacy-note" id="wPrivacy">🔒 Your class teacher will not see your answers. Only your career counsellor will read them to help you.</div>
+</div>
+
+<form id="mainForm">
+
+<!-- STUDENT INFO -->
+<div class="section-header">
+  <div class="section-dot">★</div>
+  <div><div class="section-title" id="sInfoTitle">Your Details</div><div class="section-sub" id="sInfoSub">Quick details before we begin</div></div>
+</div>
+<div class="q-card">
+  <div class="info-grid">
+    <div class="field-group" style="grid-column:1/-1">
+      <label class="field-label">Full Name</label>
+      <input type="text" class="field-input" id="studentName" placeholder="Your full name" required>
+    </div>
+    <div class="field-group" style="grid-column:1/-1">
+      <label class="field-label">School Name</label>
+      <input type="text" class="field-input" id="schoolName" placeholder="Name of your school" required>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Class</label>
+      <input type="text" class="field-input" id="studentClass" placeholder="e.g. 10, 10A" required>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Location</label>
+      <input type="text" class="field-input" id="location" placeholder="City / District">
+    </div>
+    <div class="field-group" style="grid-column:1/-1">
+      <label class="field-label">Phone Number <span class="optional-tag">(optional)</span></label>
+      <input type="tel" class="field-input" id="phone" placeholder="Your phone number">
+    </div>
+  </div>
+</div>
+
+<!-- SECTION A -->
+<div class="section-header">
+  <div class="section-dot">A</div>
+  <div><div class="section-title">Your World</div><div class="section-sub">What you do, what excites you</div></div>
+</div>
+
+<!-- Q1 -->
+<div class="q-card" id="qcard-q1">
+  <div class="q-num">Q1</div>
+  <div class="q-text">What are the top 3 things you love doing when you have free time?</div>
+  <div class="q-sub">Select up to 3</div>
+  <div class="options" id="q1-options">
+    <label class="option-label"><input type="checkbox" name="q1" value="watching_videos"> Watching videos or movies</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="sports"> Playing sports or outdoor games</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="music_instrument"> Listening to music or playing an instrument</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="drawing_designing"> Drawing, sketching, designing or making things</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="friends_family"> Spending time with friends or family</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="reading"> Reading — books, articles, anything interesting</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="gaming"> Playing video games or mobile games</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="helping_home"> Helping at home or in the family business</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="cooking"> Cooking or trying new recipes</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="social_media"> Scrolling social media — Facebook, Instagram, YouTube</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="fixing_building"> Taking apart or building things — electronics, models, anything</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="writing"> Writing — stories, poems, content</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="parttime_work"> Part-time work or earning money on the side</label>
+    <label class="option-label"><input type="checkbox" name="q1" value="just_rest"> Nothing specific — I just rest</label>
+  </div>
+  <div class="error-msg" id="q1-err">Please select at least 1 option (up to 3)</div>
+</div>
+
+<!-- Q2 -->
+<div class="q-card">
+  <div class="q-num">Q2</div>
+  <div class="q-text">Out of what you selected — which one excites you the most, and why?</div>
+  <div class="q-sub">Write in your own words — there is no wrong answer</div>
+  <textarea class="text-input" id="q2" rows="3" placeholder="Tell us what excites you most and why..."></textarea>
+</div>
+
+<!-- Q3 -->
+<div class="q-card">
+  <div class="q-num">Q3</div>
+  <div class="q-text">When you see something broken or not working — a gadget, a machine, anything — what do you do?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q3" value="fix_myself"> I start fixing it myself</label>
+    <label class="option-label"><input type="radio" name="q3" value="get_fixed"> I get someone else to fix it</label>
+    <label class="option-label"><input type="radio" name="q3" value="understand_why"> I want to understand WHY it broke before anything else</label>
+    <label class="option-label"><input type="radio" name="q3" value="redesign"> I think about how it could be redesigned so it does not break again</label>
+    <label class="option-label"><input type="radio" name="q3" value="dont_notice"> I do not really notice or think about it</label>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="q-card">
+  <div class="q-num">Q4</div>
+  <div class="q-text">Which of these sounds most like you?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q4" value="alone"> I prefer working alone — I think best by myself</label>
+    <label class="option-label"><input type="radio" name="q4" value="small_group"> I prefer working with a small group I trust</label>
+    <label class="option-label"><input type="radio" name="q4" value="many_people"> I enjoy working with many different people</label>
+    <label class="option-label"><input type="radio" name="q4" value="any_situation"> I am comfortable in any situation</label>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="q-card" id="qcard-q5">
+  <div class="q-num">Q5</div>
+  <div class="q-text">When you watch videos online — what kind of content do you actually enjoy watching?</div>
+  <div class="q-sub">Not what you think you should — what you actually click on. Select up to 2.</div>
+  <div class="options">
+    <label class="option-label"><input type="checkbox" name="q5" value="tech_engineering"> How things work — technology, engineering, science</label>
+    <label class="option-label"><input type="checkbox" name="q5" value="health_nature"> Health, nature, space or documentaries</label>
+    <label class="option-label"><input type="checkbox" name="q5" value="sports_content"> Sports — matches, analysis, player stories</label>
+    <label class="option-label"><input type="checkbox" name="q5" value="music_art"> Music, dance, art or creative content</label>
+    <label class="option-label"><input type="checkbox" name="q5" value="comedy_lifestyle"> Comedy, entertainment, vlogs or lifestyle</label>
+    <label class="option-label"><input type="checkbox" name="q5" value="business_startup"> Business stories, startups, how people built something</label>
+    <label class="option-label"><input type="checkbox" name="q5" value="news_affairs"> News, current affairs or social issues</label>
+    <label class="option-label"><input type="checkbox" name="q5" value="cooking_travel"> Cooking, food or travel</label>
+    <label class="option-label"><input type="checkbox" name="q5" value="gaming_esports"> Gaming or esports</label>
+    <label class="option-label"><input type="checkbox" name="q5" value="learning_tutorials"> Learning something — tutorials, skills, courses</label>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="q-card">
+  <div class="q-num">Q6</div>
+  <div class="q-text">When you imagine your life at 30 — what matters most to you?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q6" value="expertise"> Being really good at something — respected for my skill and knowledge</label>
+    <label class="option-label"><input type="radio" name="q6" value="money_freedom"> Having money and freedom — comfortable life, travel, provide for family</label>
+    <label class="option-label"><input type="radio" name="q6" value="difference"> Making a real difference — my work genuinely helps people or changes something</label>
+    <label class="option-label"><input type="radio" name="q6" value="recognition"> Being known and recognised — people know my name and what I have achieved</label>
+    <label class="option-label"><input type="radio" name="q6" value="own_boss"> Being my own boss — I run something, I make the decisions</label>
+    <label class="option-label"><input type="radio" name="q6" value="abroad"> Living and working abroad — experiencing the world, building a life outside Nepal</label>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="q-card">
+  <div class="q-num">Q7</div>
+  <div class="q-text">Imagine you are given a school project — no rules, no marks, do anything you want. What would you create?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q7" value="physical_thing"> Something physical — a model, a device, something you can hold and use</label>
+    <label class="option-label"><input type="radio" name="q7" value="research_report"> A research report — investigate a topic deeply and present what you found</label>
+    <label class="option-label"><input type="radio" name="q7" value="creative_art"> Something creative — a video, a design, a story, a performance or piece of art</label>
+    <label class="option-label"><input type="radio" name="q7" value="help_event"> An event or activity that helps or brings together other students</label>
+    <label class="option-label"><input type="radio" name="q7" value="small_business"> A small business — something that earns money or solves a real problem</label>
+    <label class="option-label"><input type="radio" name="q7" value="system_plan"> A system or plan that makes something work better or more efficiently</label>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="q-card">
+  <div class="q-num">Q8</div>
+  <div class="q-text">Your school announces a 3-day optional workshop — no marks, no attendance. Which would you choose?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q8" value="build_something"> Build something — robotics, woodwork, electronics, construction</label>
+    <label class="option-label"><input type="radio" name="q8" value="science_discovery"> Science and discovery — experiments, research, how things work</label>
+    <label class="option-label"><input type="radio" name="q8" value="arts_creative"> Art, music, film or creative skills</label>
+    <label class="option-label"><input type="radio" name="q8" value="community_service"> Community service — help a local school, hospital or organisation</label>
+    <label class="option-label"><input type="radio" name="q8" value="business_entrep"> Business and entrepreneurship — start a small project, learn to sell</label>
+    <label class="option-label"><input type="radio" name="q8" value="sports_fitness"> Sports coaching, fitness or outdoor leadership</label>
+    <label class="option-label"><input type="radio" name="q8" value="skip_workshop"> I would not attend any — I would use the free time for myself</label>
+  </div>
+</div>
+
+<!-- SECTION B -->
+<div class="section-header">
+  <div class="section-dot">B</div>
+  <div><div class="section-title">You and School</div><div class="section-sub">Your subjects, how you study</div></div>
+</div>
+
+<!-- Q9 -->
+<div class="q-card">
+  <div class="q-num">Q9</div>
+  <div class="q-text">Which subjects do you genuinely enjoy? Not just the ones you are good at — the ones you actually find interesting.</div>
+  <div class="q-sub">Select all that apply</div>
+  <div class="options">
+    <label class="option-label"><input type="checkbox" name="q9" value="maths"> Mathematics</label>
+    <label class="option-label"><input type="checkbox" name="q9" value="physics"> Science — Physics</label>
+    <label class="option-label"><input type="checkbox" name="q9" value="chemistry"> Science — Chemistry</label>
+    <label class="option-label"><input type="checkbox" name="q9" value="biology"> Science — Biology</label>
+    <label class="option-label"><input type="checkbox" name="q9" value="english_lit"> English — literature, writing, communication</label>
+    <label class="option-label"><input type="checkbox" name="q9" value="social_history"> Social Studies, History or Geography</label>
+    <label class="option-label"><input type="checkbox" name="q9" value="computer_it"> Computer Science or IT</label>
+    <label class="option-label"><input type="checkbox" name="q9" value="accounts_econ"> Accounts or Economics</label>
+    <label class="option-label"><input type="checkbox" name="q9" value="sports_pe"> Sports or Physical Education</label>
+    <label class="option-label"><input type="checkbox" name="q9" value="music_art"> Music, Art or Creative subjects</label>
+    <label class="option-label"><input type="checkbox" name="q9" value="none_subjects"> None of them honestly</label>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="q-card">
+  <div class="q-num">Q10</div>
+  <div class="q-text">Now be honest — which subjects are you actually doing well in? Where do you get good marks?</div>
+  <div class="q-sub">Select all that apply</div>
+  <div class="options">
+    <label class="option-label"><input type="checkbox" name="q10" value="maths"> Mathematics</label>
+    <label class="option-label"><input type="checkbox" name="q10" value="physics"> Science — Physics</label>
+    <label class="option-label"><input type="checkbox" name="q10" value="chemistry"> Science — Chemistry</label>
+    <label class="option-label"><input type="checkbox" name="q10" value="biology"> Science — Biology</label>
+    <label class="option-label"><input type="checkbox" name="q10" value="english"> English</label>
+    <label class="option-label"><input type="checkbox" name="q10" value="social_history"> Social Studies, History or Geography</label>
+    <label class="option-label"><input type="checkbox" name="q10" value="computer_it"> Computer Science or IT</label>
+    <label class="option-label"><input type="checkbox" name="q10" value="sports_pe"> Sports or Physical Education</label>
+    <label class="option-label"><input type="checkbox" name="q10" value="music_art"> Music, Art or Creative subjects</label>
+    <label class="option-label"><input type="checkbox" name="q10" value="none_good"> None of them — marks are average across everything</label>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="q-card">
+  <div class="q-num">Q11</div>
+  <div class="q-text">How would you honestly describe yourself as a student?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q11" value="enjoy_learning"> I study regularly and genuinely enjoy learning new things</label>
+    <label class="option-label"><input type="radio" name="q11" value="exam_driven"> I study mainly when I have to — before exams or deadlines</label>
+    <label class="option-label"><input type="radio" name="q11" value="struggle_focus"> I find it hard to study even when I want to — I struggle to focus</label>
+    <label class="option-label"><input type="radio" name="q11" value="practical_learner"> I understand things well but prefer practical work over theory classes</label>
+    <label class="option-label"><input type="radio" name="q11" value="uneven"> I am strong in some subjects and completely lost in others</label>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="q-card">
+  <div class="q-num">Q12</div>
+  <div class="q-text">When you are learning something new — what works best for you?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q12" value="reading_books"> Reading about it — books, articles, notes</label>
+    <label class="option-label"><input type="radio" name="q12" value="watching_demo"> Watching a video or seeing someone demonstrate it</label>
+    <label class="option-label"><input type="radio" name="q12" value="hands_on"> Doing it myself — hands-on, trying and figuring it out</label>
+    <label class="option-label"><input type="radio" name="q12" value="discussion"> Talking it through with someone — discussion and explanation</label>
+    <label class="option-label"><input type="radio" name="q12" value="combination"> A combination — I need more than one way to understand well</label>
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="q-card">
+  <div class="q-num">Q13</div>
+  <div class="q-text">Have you ever explored something on your own — outside school — just because you were curious about it?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q13" value="regularly"> Yes — regularly. I often go deep into topics nobody asked me to.</label>
+    <label class="option-label"><input type="radio" name="q13" value="occasionally"> Yes — occasionally. Something catches my interest and I explore it.</label>
+    <label class="option-label"><input type="radio" name="q13" value="rarely"> Rarely — only if it connects to something from school.</label>
+    <label class="option-label"><input type="radio" name="q13" value="never"> No — I stick to what is required and that is it.</label>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="q-card">
+  <div class="q-num">Q14</div>
+  <div class="q-text">How do you honestly feel about Maths?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q14" value="enjoy_maths"> I genuinely enjoy it — solving problems feels satisfying</label>
+    <label class="option-label"><input type="radio" name="q14" value="okay_maths"> I am okay with it — not my favourite but I manage fine</label>
+    <label class="option-label"><input type="radio" name="q14" value="hard_willing"> I find it difficult but I am willing to work hard at it</label>
+    <label class="option-label"><input type="radio" name="q14" value="avoid_maths"> I find it difficult and I avoid it whenever I can</label>
+  </div>
+</div>
+
+<!-- SECTION C -->
+<div class="section-header">
+  <div class="section-dot">C</div>
+  <div><div class="section-title">How You Work</div><div class="section-sub">Your approach, your motivation</div></div>
+</div>
+
+<!-- Q15 -->
+<div class="q-card">
+  <div class="q-num">Q15</div>
+  <div class="q-text">When you have a genuinely difficult problem to solve — what do you usually do?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q15" value="keep_trying"> Keep trying different approaches until something works</label>
+    <label class="option-label"><input type="radio" name="q15" value="ask_help"> Ask someone for help straight away</label>
+    <label class="option-label"><input type="radio" name="q15" value="think_plan"> Think carefully and plan before doing anything</label>
+    <label class="option-label"><input type="radio" name="q15" value="move_on"> Move on — if it takes too long it is not worth it</label>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="q-card">
+  <div class="q-num">Q16</div>
+  <div class="q-text">You are working in a team and you finish your part early. What do you most naturally do?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q16" value="explore_new"> Start exploring something new that interests me</label>
+    <label class="option-label"><input type="radio" name="q16" value="help_teammate"> Help a teammate who has not finished yet</label>
+    <label class="option-label"><input type="radio" name="q16" value="relax"> Relax — I have done what was needed</label>
+    <label class="option-label"><input type="radio" name="q16" value="improve_own"> Go back and improve my own work</label>
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="q-card">
+  <div class="q-num">Q17</div>
+  <div class="q-text">When it comes to rules and instructions — which feels most like you?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q17" value="clear_instructions"> I work best with clear instructions — I like knowing exactly what to do</label>
+    <label class="option-label"><input type="radio" name="q17" value="some_freedom"> I like some structure but also freedom to do things my own way</label>
+    <label class="option-label"><input type="radio" name="q17" value="full_freedom"> I prefer complete freedom — too many rules feel limiting</label>
+    <label class="option-label"><input type="radio" name="q17" value="comfortable_any"> I am comfortable in any situation — rules or no rules</label>
+  </div>
+</div>
+
+<!-- Q18 -->
+<div class="q-card">
+  <div class="q-num">Q18</div>
+  <div class="q-text">When something goes wrong — a bad result, a plan fails — what is your most natural reaction?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q18" value="recover_learn"> I feel bad for a while but then figure out what went wrong and try again</label>
+    <label class="option-label"><input type="radio" name="q18" value="slow_recover"> I feel bad and it takes me a long time to get back on track</label>
+    <label class="option-label"><input type="radio" name="q18" value="find_cause"> I immediately look for what or who caused the problem</label>
+    <label class="option-label"><input type="radio" name="q18" value="accept_move"> I accept it quickly and move forward without overthinking</label>
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="q-card" id="qcard-q19">
+  <div class="q-num">Q19</div>
+  <div class="q-text">Which TWO of these feel most important to you in a future career? Select your top 2.</div>
+  <div class="options">
+    <label class="option-label"><input type="checkbox" name="q19" value="expert_field"> Being really good at my field — the expert people come to</label>
+    <label class="option-label"><input type="checkbox" name="q19" value="lead_team"> Leading a team or organisation — being in charge</label>
+    <label class="option-label"><input type="checkbox" name="q19" value="own_way"> Working in my own way — freedom, no one telling me what to do</label>
+    <label class="option-label"><input type="checkbox" name="q19" value="stable_job"> Having a stable job — secure income, predictable life</label>
+    <label class="option-label"><input type="checkbox" name="q19" value="own_business"> Building my own business or product — something that is mine</label>
+    <label class="option-label"><input type="checkbox" name="q19" value="help_people"> Doing work that genuinely helps people or changes something</label>
+    <label class="option-label"><input type="checkbox" name="q19" value="hard_problems"> Solving really hard problems — work that challenges me</label>
+    <label class="option-label"><input type="checkbox" name="q19" value="life_balance"> Having time for family and personal life alongside work</label>
+  </div>
+  <div class="error-msg" id="q19-err">Please select exactly 2 options</div>
+</div>
+
+<!-- Q20 -->
+<div class="q-card">
+  <div class="q-num">Q20</div>
+  <div class="q-text">How comfortable are you speaking in front of others — presenting or sharing your ideas?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q20" value="very_comfortable"> Very comfortable — I actually enjoy it</label>
+    <label class="option-label"><input type="radio" name="q20" value="okay_manage"> Okay — nervous at first but I manage</label>
+    <label class="option-label"><input type="radio" name="q20" value="uncomfortable"> Uncomfortable — I avoid it when I can</label>
+    <label class="option-label"><input type="radio" name="q20" value="very_uncomfortable"> Very uncomfortable — it really bothers me</label>
+  </div>
+</div>
+
+<!-- SECTION D -->
+<div class="section-header">
+  <div class="section-dot">D</div>
+  <div><div class="section-title">Your Future</div><div class="section-sub">What you want, what influences you</div></div>
+</div>
+
+<!-- Q21 -->
+<div class="q-card">
+  <div class="q-num">Q21</div>
+  <div class="q-text">How would you describe where you are with your career thinking right now?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q21" value="clear_confident" onchange="showBranch('branch-q21')"> I have a clear idea and I am confident about it</label>
+    <label class="option-label"><input type="radio" name="q21" value="some_direction" onchange="hideBranch('branch-q21')"> I have some direction but I am not fully sure yet</label>
+    <label class="option-label"><input type="radio" name="q21" value="confused" onchange="hideBranch('branch-q21')"> I am confused — too many options or no options</label>
+    <label class="option-label"><input type="radio" name="q21" value="not_thought" onchange="hideBranch('branch-q21')"> I have not really thought about it seriously yet</label>
+  </div>
+  <div class="branch-q" id="branch-q21">
+    <div class="branch-label">How long have you had this idea?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q21b" value="just_recently"> Just recently — last few months</label>
+      <label class="option-label"><input type="radio" name="q21b" value="about_a_year"> For about a year or two</label>
+      <label class="option-label"><input type="radio" name="q21b" value="long_time"> For as long as I can remember</label>
+    </div>
+  </div>
+</div>
+
+<!-- Q22 -->
+<div class="q-card">
+  <div class="q-num">Q22</div>
+  <div class="q-text">If you have a career in mind — what is it? If no idea yet, write "not sure".</div>
+  <textarea class="text-input" id="q22" rows="2" placeholder="e.g. Doctor, Software Engineer, Teacher, Not sure..."></textarea>
+</div>
+
+<!-- Q23 -->
+<div class="q-card">
+  <div class="q-num">Q23</div>
+  <div class="q-text">Where does your career idea come from?</div>
+  <div class="q-sub">Select all that apply</div>
+  <div class="options">
+    <label class="option-label"><input type="checkbox" name="q23" value="genuinely_excited"> It genuinely excites me — feels like the right fit for who I am</label>
+    <label class="option-label"><input type="checkbox" name="q23" value="family_wants"> My parents or family want me to do it</label>
+    <label class="option-label"><input type="checkbox" name="q23" value="friends_doing"> My friends are doing it or planning to do it</label>
+    <label class="option-label"><input type="checkbox" name="q23" value="teacher_suggested"> A teacher or someone I respect suggested it</label>
+    <label class="option-label"><input type="checkbox" name="q23" value="saw_someone"> I saw someone doing it and it looked good</label>
+    <label class="option-label"><input type="checkbox" name="q23" value="lucrative"> It is a lucrative career — good salary and prospects</label>
+    <label class="option-label"><input type="checkbox" name="q23" value="no_idea_yet"> I do not have a career idea yet</label>
+  </div>
+</div>
+
+<!-- Q24 -->
+<div class="q-card">
+  <div class="q-num">Q24</div>
+  <div class="q-text">How much does your family influence your career thinking?</div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q24" value="high_pressure" onchange="showBranch('branch-q24')"> A lot — they have a specific career in mind and I feel I should follow it</label>
+    <label class="option-label"><input type="radio" name="q24" value="moderate" onchange="hideBranch('branch-q24')"> Somewhat — they have preferences but they also listen to what I want</label>
+    <label class="option-label"><input type="radio" name="q24" value="little" onchange="hideBranch('branch-q24')"> A little — they give general guidance but the choice is mine</label>
+    <label class="option-label"><input type="radio" name="q24" value="not_much" onchange="hideBranch('branch-q24')"> Not much — they trust me to decide what is right for me</label>
+    <label class="option-label"><input type="radio" name="q24" value="no_discussion" onchange="hideBranch('branch-q24')"> We have not really discussed career at home</label>
+  </div>
+  <div class="branch-q" id="branch-q24">
+    <div class="branch-label">How do you personally feel about that career?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q24b" value="happy_with"> I am happy with it — it also interests me</label>
+      <label class="option-label"><input type="radio" name="q24b" value="unsure_about"> I am unsure — not sure if it is right for me</label>
+      <label class="option-label"><input type="radio" name="q24b" value="prefer_different"> I would prefer something different but I have not said so</label>
+    </div>
+  </div>
+</div>
+
+<!-- Q25 -->
+<div class="q-card">
+  <div class="q-num">Q25</div>
+  <div class="q-text">Two career options are in front of you. Which do you choose?</div>
+  <div class="scenario-box">
+    <strong>Career A</strong>Pays very well. Good salary, stable, respected. But the work itself does not excite you — it is just a job.
+    <br><br>
+    <strong>Career B</strong>Work you genuinely love doing every day. Meaningful and fulfilling. But the salary is average — comfortable but not impressive.
+  </div>
+  <div class="options">
+    <label class="option-label"><input type="radio" name="q25" value="career_a"> Career A — financial security matters more right now</label>
+    <label class="option-label"><input type="radio" name="q25" value="career_b"> Career B — doing work I love matters more</label>
+    <label class="option-label"><input type="radio" name="q25" value="want_both"> I would keep looking — I want both and will not settle</label>
+    <label class="option-label"><input type="radio" name="q25" value="dont_know"> I honestly do not know — I have not thought about it this way</label>
+  </div>
+</div>
+
+<!-- SECTION E -->
+<div class="section-header">
+  <div class="section-dot">E</div>
+  <div><div class="section-title">Just You</div><div class="section-sub">In your own words — no wrong answers</div></div>
+</div>
+
+<!-- Q26 -->
+<div class="q-card">
+  <div class="q-num">Q26</div>
+  <div class="q-text">What is one thing you are genuinely good at — inside school or outside — that you feel proud of?</div>
+  <div class="q-sub">For example: explaining things to others, fixing things, drawing, sports...</div>
+  <textarea class="text-input" id="q26" rows="3" placeholder="Write what you are good at and proud of..."></textarea>
+</div>
+
+<!-- Q27 -->
+<div class="q-card">
+  <div class="q-num">Q27</div>
+  <div class="q-text">If marks, money, and family opinions did not matter at all — what would you actually want to do with your life?</div>
+  <div class="q-sub">For example: play guitar in a band, travel and make videos, work with animals...</div>
+  <textarea class="text-input" id="q27" rows="3" placeholder="Write freely — there is no wrong answer here..."></textarea>
+</div>
+
+<!-- Q28 -->
+<div class="q-card">
+  <div class="q-num">Q28</div>
+  <div class="q-text">Is there anything about your career or future that is worrying you, confusing you, or that you wish someone would explain?</div>
+  <div class="q-sub">Optional — but encouraged. Example: Will AI replace my career? Can I change later if I choose wrong?</div>
+  <textarea class="text-input" id="q28" rows="3" placeholder="Share anything on your mind — this is a safe space..."></textarea>
+</div>
+
+<!-- Q29 -->
+<div class="q-card">
+  <div class="q-num">Q29</div>
+  <div class="q-text">Is there anything you really dislike doing — things that drain you or you would go out of your way to avoid?</div>
+  <div class="q-sub">For example: sitting at a desk for hours, dealing with conflict, working with numbers...</div>
+  <textarea class="text-input" id="q29" rows="3" placeholder="Write what you genuinely dislike or avoid..."></textarea>
+</div>
+
+<!-- Q30 -->
+<div class="q-card">
+  <div class="q-num">Q30</div>
+  <div class="q-text">Anything else you want to share about yourself that you think can help us know you better?</div>
+  <div class="q-sub">Optional — completely open, write whatever comes to mind</div>
+  <textarea class="text-input" id="q30" rows="3" placeholder="Anything at all..."></textarea>
+</div>
+
+<div class="submit-wrap">
+  <button type="submit" class="submit-btn" id="submitBtn">Submit My Answers</button>
+  <div class="submit-note">Your answers go directly to your counsellor. Your teacher will not see them.</div>
+</div>
+</form>
+
+<div class="thankyou" id="thankyouScreen">
+  <div class="thankyou-icon">🙏</div>
+  <h2>Thank you for sharing!</h2>
+  <p>Your answers have been received. Your career counsellor will review them and get back to you soon for a conversation.</p>
+  <br>
+  <p>There are no right or wrong results. This was just a way for your counsellor to understand you better.</p>
+</div>
+
+</div><!-- container -->
+
+<script>
+// ── CONFIG — replace with your Apps Script URL after deployment ──────
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxT1YgBGgcsu_Cai6kMXyObYKTxdrUItCjndPvseHi61vBVldh2t28-IoX8aNJWZ45gdg/exec";
+const SHEET_ID   = "1Ao2qqeBTnNugHmpXgUIHOvwRwhZ9qgjCh7pp3BnzUcU";
+const FOLDER_ID  = "1gDM6PuuTb_DCTU4hZkA2t8k2peebYZGP";
+
+// ── LANGUAGE TOGGLE ──────────────────────────────────────────────────
+let lang = "en";
+const T = {
+  en: {
+    langBtn:"नेपाली", progressLabel:(a,t)=>`${a} of ${t} answered`,
+    wTitle:"Hello! We want to understand you better.",
+    wP1:"This is not a test. There are no right or wrong answers.",
+    wP2:"Be honest — the more honest you are, the more useful this will be for you. It takes about 15 minutes.",
+    wPrivacy:"🔒 Your class teacher will not see your answers. Only your career counsellor will read them to help you.",
+    submitBtn:"Submit My Answers", submitting:"Submitting...",
+    tyTitle:"Thank you for sharing!",
+    tyP1:"Your answers have been received. Your career counsellor will review them and get back to you soon.",
+    tyP2:"There are no right or wrong results. This was just a way for your counsellor to understand you better."
+  },
+  ne: {
+    langBtn:"English", progressLabel:(a,t)=>`${t} मध्ये ${a} उत्तर दिइयो`,
+    wTitle:"नमस्ते! हामी तपाईंलाई राम्ररी बुझ्न चाहन्छौं।",
+    wP1:"यो परीक्षा होइन। यहाँ कुनै सही वा गलत उत्तर छैन।",
+    wP2:"इमानदार हुनुहोस् — जति इमानदार हुनुहुन्छ, त्यति नै तपाईंको लागि उपयोगी हुनेछ। यसमा लगभग १५ मिनेट लाग्छ।",
+    wPrivacy:"🔒 तपाईंका कक्षा शिक्षकले तपाईंका जवाफहरू देख्नुहुनेछैन। केवल तपाईंको career counsellor ले मात्र पढ्नुहुनेछ।",
+    submitBtn:"मेरा उत्तरहरू पेश गर्नुहोस्", submitting:"पेश गर्दैछ...",
+    tyTitle:"साझा गर्नुभएकोमा धन्यवाद!",
+    tyP1:"तपाईंका उत्तरहरू प्राप्त भएका छन्। तपाईंको career counsellor ले चाँडै सम्पर्क गर्नुहुनेछ।",
+    tyP2:"कुनै सही वा गलत नतिजा छैन। यो केवल तपाईंको counsellor ले तपाईंलाई बुझ्ने तरिका थियो।"
+  }
+};
+
+function toggleLang() {
+  lang = lang === "en" ? "ne" : "en";
+  const t = T[lang];
+  document.getElementById("langBtn").textContent = t.langBtn;
+  document.getElementById("wTitle").textContent = t.wTitle;
+  document.getElementById("wP1").textContent = t.wP1;
+  document.getElementById("wP2").textContent = t.wP2;
+  document.getElementById("wPrivacy").textContent = t.wPrivacy;
+  document.getElementById("submitBtn").textContent = t.submitBtn;
+  updateProgress();
+}
+
+// ── PROGRESS ─────────────────────────────────────────────────────────
+function updateProgress() {
+  let answered = 0;
+  const radioNames = ["q3","q4","q6","q7","q8","q11","q12","q13","q14","q15","q16","q17","q18","q20","q21","q25"];
+  radioNames.forEach(n => { if(document.querySelector(`input[name="${n}"]:checked`)) answered++; });
+  const checkNames = ["q1","q5","q9","q10","q19","q23"];
+  checkNames.forEach(n => { if(document.querySelector(`input[name="${n}"]:checked`)) answered++; });
+  const textIds = ["q2","q22","q26","q27","q28","q29","q30"];
+  textIds.forEach(id => { if(document.getElementById(id)?.value?.trim()) answered++; });
+  const total = 30;
+  const pct = Math.min(100, Math.round((answered/total)*100));
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressLabel").textContent = T[lang].progressLabel(answered, total);
+}
+document.addEventListener("change", updateProgress);
+document.addEventListener("input", updateProgress);
+
+// ── CHECKBOX LIMITS ──────────────────────────────────────────────────
+function limitCB(name, max) {
+  document.querySelectorAll(`input[name="${name}"]`).forEach(b => {
+    b.addEventListener("change", () => {
+      const checked = document.querySelectorAll(`input[name="${name}"]:checked`);
+      if(checked.length > max) b.checked = false;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(x =>
+        x.closest(".option-label").classList.toggle("selected", x.checked));
+    });
+  });
+}
+limitCB("q1", 3);
+limitCB("q5", 2);
+limitCB("q19", 2);
+
+// Radio visual
+document.addEventListener("change", e => {
+  if(e.target.type === "radio") {
+    document.querySelectorAll(`input[name="${e.target.name}"]`).forEach(r =>
+      r.closest(".option-label").classList.toggle("selected", r.checked));
+  }
+  if(e.target.type === "checkbox" && !["q1","q5","q19"].includes(e.target.name)) {
+    e.target.closest(".option-label").classList.toggle("selected", e.target.checked);
+  }
+});
+
+// ── BRANCHING ────────────────────────────────────────────────────────
+function showBranch(id) { document.getElementById(id).classList.add("visible"); }
+function hideBranch(id) { document.getElementById(id).classList.remove("visible"); }
+
+// ── SCORING LOGIC ────────────────────────────────────────────────────
+function score(data) {
+  const R = {R:0,I:0,A:0,S:0,E:0,C:0};
+  const q1m = {watching_videos:{I:1},sports:{R:2},music_instrument:{A:2},drawing_designing:{A:2,R:1},friends_family:{S:2},reading:{I:2},gaming:{I:1,R:1},helping_home:{S:2},cooking:{R:1,A:1},social_media:{E:1},fixing_building:{R:3},writing:{A:2,I:1},parttime_work:{E:2},just_rest:{}};
+  (data.q1||[]).forEach(v=>{const m=q1m[v]||{};Object.keys(m).forEach(k=>R[k]+=m[k]);});
+  ({fix_myself:{R:3},get_fixed:{},understand_why:{I:3},redesign:{A:2,I:1},dont_notice:{}}[data.q3]||{});
+  const q3m={fix_myself:{R:3},get_fixed:{},understand_why:{I:3},redesign:{A:2,I:1},dont_notice:{}};
+  Object.entries(q3m[data.q3]||{}).forEach(([k,v])=>R[k]+=v);
+  if(data.q4==="many_people")R.S+=2; if(data.q4==="alone")R.I+=1;
+  const q5m={tech_engineering:{I:2,R:1},health_nature:{I:2,S:1},sports_content:{R:1},music_art:{A:2},comedy_lifestyle:{},business_startup:{E:2},news_affairs:{S:1,I:1},cooking_travel:{R:1,S:1},gaming_esports:{R:1,I:1},learning_tutorials:{I:2}};
+  (data.q5||[]).forEach(v=>{const m=q5m[v]||{};Object.keys(m).forEach(k=>R[k]+=m[k]);});
+  const q7m={physical_thing:{R:3},research_report:{I:3},creative_art:{A:3},help_event:{S:3},small_business:{E:3},system_plan:{C:3,I:1}};
+  Object.entries(q7m[data.q7]||{}).forEach(([k,v])=>R[k]+=v);
+  const q8m={build_something:{R:3},science_discovery:{I:3},arts_creative:{A:3},community_service:{S:3},business_entrep:{E:3},sports_fitness:{R:2,S:1}};
+  Object.entries(q8m[data.q8]||{}).forEach(([k,v])=>R[k]+=v);
+  const q9m={maths:{I:1,C:1},physics:{R:1,I:1},chemistry:{I:1},biology:{I:1,S:1},english_lit:{A:1},social_history:{S:1,I:1},computer_it:{I:2,R:1},accounts_econ:{C:2,E:1},sports_pe:{R:2},music_art:{A:2}};
+  (data.q9||[]).forEach(v=>{const m=q9m[v]||{};Object.keys(m).forEach(k=>R[k]+=m[k]);});
+  if(data.q12==="hands_on")R.R+=2; if(data.q12==="reading_books")R.I+=2; if(data.q12==="discussion")R.S+=2;
+  if(data.q20==="very_comfortable"){R.S+=2;R.E+=1;} if(data.q20==="okay_manage")R.S+=1;
+  const sorted=Object.entries(R).sort((a,b)=>b[1]-a[1]);
+  const dom=sorted[0][0], sec=sorted[1][0];
+
+  const A={Technical:0,Management:0,Autonomy:0,Security:0,Entrepreneurial:0,Service:0,Challenge:0,Lifestyle:0};
+  const q15m={keep_trying:{Challenge:2,Technical:1},ask_help:{Security:1},think_plan:{Technical:2,Challenge:1},move_on:{Lifestyle:2}};
+  Object.entries(q15m[data.q15]||{}).forEach(([k,v])=>A[k]+=v);
+  const q16m={explore_new:{Technical:2,Challenge:1},help_teammate:{Service:3},relax:{Lifestyle:2},improve_own:{Technical:3}};
+  Object.entries(q16m[data.q16]||{}).forEach(([k,v])=>A[k]+=v);
+  const q17m={clear_instructions:{Security:3},some_freedom:{Management:1,Autonomy:1},full_freedom:{Autonomy:3,Entrepreneurial:1},comfortable_any:{}};
+  Object.entries(q17m[data.q17]||{}).forEach(([k,v])=>A[k]+=v);
+  const q18m={recover_learn:{Technical:1,Challenge:1},slow_recover:{Lifestyle:1,Security:1},find_cause:{},accept_move:{Challenge:2,Lifestyle:1}};
+  Object.entries(q18m[data.q18]||{}).forEach(([k,v])=>A[k]+=v);
+  const q19m={expert_field:{Technical:3},lead_team:{Management:3},own_way:{Autonomy:3},stable_job:{Security:3},own_business:{Entrepreneurial:3},help_people:{Service:3},hard_problems:{Challenge:3},life_balance:{Lifestyle:3}};
+  (data.q19||[]).forEach(v=>{Object.entries(q19m[v]||{}).forEach(([k,v2])=>A[k]+=v2);});
+  const q25m={career_a:{Security:2},career_b:{Service:1,Challenge:1,Technical:1},want_both:{Entrepreneurial:2},dont_know:{}};
+  Object.entries(q25m[data.q25]||{}).forEach(([k,v])=>A[k]+=v);
+  const q6a={expertise:{Technical:2},money_freedom:{Security:2,Lifestyle:1},difference:{Service:2},recognition:{Management:1},own_boss:{Entrepreneurial:2,Autonomy:1},abroad:{Lifestyle:2,Security:1}};
+  Object.entries(q6a[data.q6]||{}).forEach(([k,v])=>A[k]+=v);
+  const sortedA=Object.entries(A).sort((a,b)=>b[1]-a[1]);
+  const primA=sortedA[0][0], secA=sortedA[1][0];
+
+  // Curiosity
+  let cur=0;
+  if(data.q13==="regularly")cur+=3; else if(data.q13==="occasionally")cur+=2; else if(data.q13==="rarely")cur+=1;
+  if(data.q16==="explore_new")cur+=2;
+  if(data.q8!=="skip_workshop")cur+=1;
+  const curLevel=cur>=5?"High":cur>=3?"Moderate":"Low";
+
+  // Resilience
+  let res=0;
+  if(data.q15==="keep_trying"||data.q15==="think_plan")res+=2;
+  if(data.q18==="recover_learn"||data.q18==="accept_move")res+=2;
+  const resLevel=res>=4?"Strong":res>=2?"Moderate":"Needs attention";
+
+  // Family pressure
+  const famMap={high_pressure:"High",moderate:"Moderate",little:"Low",not_much:"Minimal",no_discussion:"Not discussed"};
+  const fam=famMap[data.q24]||"Not discussed";
+
+  // Stream recommendation
+  const avoidM=data.q14==="avoid_maths";
+  const bioInt=data.q9?.includes("biology");
+  const mathInt=data.q9?.includes("maths");
+  const sciInt=data.q9?.includes("physics")||data.q9?.includes("chemistry");
+  const socInt=data.q9?.includes("social_history");
+  const accInt=data.q9?.includes("accounts_econ");
+  let stream, optional, streamReason;
+  if(!avoidM&&(mathInt||sciInt)&&!bioInt){stream="Science PCM";optional=data.q9?.includes("computer_it")?"Computer Science":"Biology";streamReason="Maths/science interest with no biology — engineering/tech path";}
+  else if(bioInt&&sciInt){stream="Science PCB";optional=avoidM?"Computer Science":"Maths";streamReason="Biology + science interest — health/life sciences path";}
+  else if(accInt||(dom==="E"||dom==="C")){stream="Management";optional=avoidM?"Computer Science":"Maths";streamReason="Commerce/business orientation";}
+  else if(socInt||dom==="S"||dom==="A"){stream="Humanities";optional="Economics + Political Science + Psychology recommended";streamReason="Social sciences orientation";}
+  else if(avoidM&&!sciInt){stream="Vocational / CTEVT Diploma or Humanities";optional="N/A";streamReason="Practical learner — skill-based path may suit better";}
+  else{stream="Science PCB";optional="Computer Science";streamReason="Default — biology keeps most doors open when undecided";}
+
+  // Career directions
+  const dirs=[];
+  const combo=dom+sec;
+  if(combo.includes("R")&&combo.includes("I")||dom==="I"){if(!avoidM)dirs.push({t:"Engineering or Technology",s:"Science PCM",w:"Strong analytical and hands-on profile"});}
+  if(combo.includes("I"))dirs.push({t:"Data Science or Research",s:"Science PCM",w:"Investigative dominant — loves understanding how things work"});
+  if(combo.includes("S")&&combo.includes("I"))dirs.push({t:"Health Sciences (Medicine, Nursing, Pharmacy)",s:"Science PCB",w:"People-oriented with science interest"});
+  if(combo.includes("A"))dirs.push({t:"Creative & Media (Design, Film, Journalism, Music)",s:"Humanities or Any",w:"Artistic dominant — creative expression is core motivation"});
+  if(dom==="E"||primA==="Entrepreneurial")dirs.push({t:"Business, Management or Entrepreneurship",s:"Management",w:"Enterprising type with leadership/ownership drive"});
+  if(dom==="S")dirs.push({t:"Teaching, Counselling or Social Work",s:"Humanities",w:"Strong Social type — works best with and for people"});
+  if(dom==="C"||primA==="Security")dirs.push({t:"Banking, Finance or Civil Service",s:"Management",w:"Structured, organised, stability-oriented"});
+  if(data.q6==="abroad")dirs.push({t:"International career path — career enabling global mobility",s:"NEB or Cambridge/IB depending on target country",w:"Primary life goal is abroad"});
+  if(dirs.length<2)dirs.push({t:"Vocational / Technical Skills",s:"CTEVT Diploma",w:"Practical learner — hands-on path suits better"});
+
+  // Consistency flags
+  const flags=[];
+  const career=(data.q22||"").toLowerCase();
+  if(career.includes("doctor")&&dom!=="S"&&dom!=="I")flags.push("Student mentions doctor but Social/Investigative scores are low — explore if this is genuine interest or external influence.");
+  if((career.includes("engineer")||career.includes("software"))&&data.q14==="avoid_maths")flags.push("Engineering/tech career mentioned but student avoids Maths — have honest conversation about academic requirements.");
+  if(data.q24==="high_pressure"&&data.q24b==="prefer_different")flags.push("⚠ URGENT: High family pressure + student personally prefers something different. Create a safe space before discussing career options.");
+  if((data.q23||[]).includes("family_wants")&&!(data.q23||[]).includes("genuinely_excited"))flags.push("Career idea is externally driven — no personal excitement. Explore student's own interests first.");
+  if(data.q13==="never")flags.push("No self-directed curiosity detected. Career requiring ongoing learning may be challenging — discuss study motivation.");
+  if(data.q8==="skip_workshop")flags.push("Student would skip all optional workshops — low engagement signal. Explore what actually motivates this student.");
+
+  return {riasec:R,sorted,dom,sec,anchor:A,sortedA,primA,secA,curLevel,resLevel,fam,stream,optional,streamReason,dirs:dirs.slice(0,3),flags};
+}
+
+// ── FORM SUBMIT ──────────────────────────────────────────────────────
+document.getElementById("mainForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  let valid = true;
+
+  // Validate name/school/class
+  ["studentName","schoolName","studentClass"].forEach(id=>{
+    const el=document.getElementById(id);
+    el.style.borderColor = el.value.trim() ? "" : "#DC2626";
+    if(!el.value.trim()) valid=false;
+  });
+  // Q1
+  if(!document.querySelector('input[name="q1"]:checked')){
+    document.getElementById("qcard-q1").classList.add("has-error"); valid=false;
+  } else document.getElementById("qcard-q1").classList.remove("has-error");
+  // Q19
+  if(document.querySelectorAll('input[name="q19"]:checked').length!==2){
+    document.getElementById("qcard-q19").classList.add("has-error"); valid=false;
+  } else document.getElementById("qcard-q19").classList.remove("has-error");
+
+  if(!valid){window.scrollTo({top:0,behavior:"smooth"});return;}
+
+  const btn=document.getElementById("submitBtn");
+  btn.disabled=true;
+  btn.textContent=T[lang].submitting;
+
+  const collect = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
+  const val = id => document.getElementById(id)?.value||"";
+  const radio = name => document.querySelector(`input[name="${name}"]:checked`)?.value||"";
+
+  const data = {
+    timestamp: new Date().toISOString(),
+    studentName:val("studentName"), schoolName:val("schoolName"),
+    studentClass:val("studentClass"), location:val("location"), phone:val("phone"),
+    q1:collect("q1"), q2:val("q2"), q3:radio("q3"), q4:radio("q4"),
+    q5:collect("q5"), q6:radio("q6"), q7:radio("q7"), q8:radio("q8"),
+    q9:collect("q9"), q10:collect("q10"), q11:radio("q11"), q12:radio("q12"),
+    q13:radio("q13"), q14:radio("q14"), q15:radio("q15"), q16:radio("q16"),
+    q17:radio("q17"), q18:radio("q18"), q19:collect("q19"), q20:radio("q20"),
+    q21:radio("q21"), q21b:radio("q21b"), q22:val("q22"), q23:collect("q23"),
+    q24:radio("q24"), q24b:radio("q24b"), q25:radio("q25"),
+    q26:val("q26"), q27:val("q27"), q28:val("q28"), q29:val("q29"), q30:val("q30")
+  };
+
+  const scores = score(data);
+  const payload = { data, scores, sheetId: SHEET_ID, folderId: FOLDER_ID };
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method:"POST", mode:"no-cors",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    });
+  } catch(err) { console.log("Sent (no-cors):", err.message||"ok"); }
+
+  document.getElementById("mainForm").style.display="none";
+  document.getElementById("welcomeCard").style.display="none";
+  const ty=document.getElementById("thankyouScreen");
+  ty.classList.add("visible");
+  document.querySelector(".thankyou h2").textContent=T[lang].tyTitle;
+  document.querySelectorAll(".thankyou p")[0].textContent=T[lang].tyP1;
+  document.querySelectorAll(".thankyou p")[1].textContent=T[lang].tyP2;
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
